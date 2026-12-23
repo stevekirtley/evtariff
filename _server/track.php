@@ -33,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 $in = json_decode((string)file_get_contents('php://input', false, null, 0, 1024), true);
-$events = ['view', 'edf_click', 'edf_copy', 'fuse_click', 'fuse_copy', 'octopus_click'];
+$events = ['view', 'edf_click', 'edf_copy', 'fuse_click', 'fuse_copy', 'octopus_click', 'axle_click', 'axle_copy'];
 if (!is_array($in) || !in_array($in['e'] ?? '', $events, true)) {
     http_response_code(204);
     exit;

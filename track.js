@@ -47,12 +47,14 @@
       if (/\/quote\/refer-a-friend\//.test(href)) send('edf_click');
       else if (/fuseenergy\.com/.test(href) && a.classList.contains('quote-btn')) send('fuse_click');
       else if (/share\.octopus\.energy/.test(href)) send('octopus_click');
+      else if (/vpp\.axle\.energy/.test(href)) send('axle_click');
       return;
     }
     var b = ev.target.closest && ev.target.closest('button[onclick]');
     if (b) {
       var fn = b.getAttribute('onclick');
       if (/copyCode/.test(fn)) send('fuse_copy');
+      else if (/copyAxleLink/.test(fn)) send('axle_copy');
       else if (/copyLink/.test(fn)) send('edf_copy');
     }
   }, true);
@@ -61,6 +63,7 @@
   document.addEventListener('copy', function () {
     var sel = String(window.getSelection ? window.getSelection() : '');
     if (/STEVE25217/i.test(sel)) send('fuse_copy');
+    else if (/R-ZFQNNABO/i.test(sel)) send('axle_copy');
     else if (/\/quote\/refer-a-friend\//.test(sel)) send('edf_copy');
   });
 })();
