@@ -34,6 +34,10 @@
             {
                 "off": "EDF referral links earn me a referral credit and give you a £50 switching bonus. Always verify rates before switching.<br>",
                 "on": "EDF referral links earn me £{referrer} and give you a £75 switching bonus (promotional rate, until {end_long}). Always verify rates before switching.<br>"
+            },
+            {
+                "off": "fixed for 12 or 18 months, with a £50 referral bonus — there may never be a better time to switch.",
+                "on": "fixed for 12 or 18 months, with a £75 referral bonus until {end_long} — there may never be a better time to switch."
             }
         ],
         "best-octopus-go-alternative.html": [
@@ -80,6 +84,10 @@
             {
                 "off": "EDF referral links earn me a referral credit and give you a £50 switching bonus. Octopus referral links give you a £50 switching bonus.",
                 "on": "EDF referral links earn me £{referrer} and give you a £75 switching bonus (promotional rate, until {end_long}). Octopus referral links give you a £50 switching bonus."
+            },
+            {
+                "off": "With EDF's rates fixed for 12 or 18 months and a £50 EDF referral bonus on top, there may never be a better time to switch.",
+                "on": "With EDF's rates fixed for 12 or 18 months and the EDF referral bonus at £75 until {end_long}, there may never be a better time to switch."
             }
         ],
         "best-octopus-intelligent-go-alternatives.html": [
