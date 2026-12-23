@@ -27,16 +27,15 @@ FILES = ["index.html", "best-octopus-go-alternative.html",
 # including VAT at 5%  ->  excluding VAT (what you pay in the 0% window)
 TOK = [
     ("6.99p", "6.66p"),      # EDF Go Electric off-peak
-    ("9.87p", "9.40p"),      # Octopus Go off-peak
-    ("8.40p", "8.00p"),      # Intelligent Octopus Go off-peak
-    ("37–41p", "35–39p"),    # Octopus Go peak range
+    ("9.98p", "9.50p"),      # Octopus Go off-peak
+    ("8.61p", "8.20p"),      # Intelligent Octopus Go off-peak
+    ("38–43p", "36–41p"),    # Octopus Go peak range
     ("35–39p", "33–37p"),    # EDF 12m peak range
-    ("39–44p", "37–42p"),    # Intelligent Octopus Go peak range
-    ("33–37p", "31–35p"),    # EDF Go Electric 18m peak range
-    ("43–69p", "41–65p"),    # Octopus Go standing charge range
-    ("45–72p", "43–68p"),    # Intelligent Octopus Go standing charge range
+    ("42–46p", "40–44p"),    # Intelligent Octopus Go peak range
+    ("36–40p", "34–38p"),    # EDF Go Electric 18m peak range
+    ("45–70p", "43–67p"),    # Octopus Go and Intelligent Go standing charge range (identical)
     ("50–76p", "48–73p"),    # EDF 12m standing charge range
-    ("45–71p", "43–67p"),    # EDF 18m standing charge range
+    ("45–71p", "43–68p"),    # EDF 18m standing charge range
 ]
 
 HINT_RE = re.compile(r'<span class="vat-note">[^<]*</span>')
