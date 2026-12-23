@@ -1,0 +1,33 @@
+{
+  "_comment": "Year-in-title rollover. scripts/apply-year.py rewrites each listed string from 'from_year' to 'to_year' once today reaches 'on' (and back before it, so the state is testable). List only year-in-title references: page titles, headlines, social titles, keywords and 'in 2026' framing. Never dated facts, tariff names, data tables, changelogs or 'Updated <month> <year>' lines. After the rollover, bump from_year/to_year/on here for the following year.",
+  "rollover": {
+    "from_year": "2026",
+    "to_year": "2027",
+    "on": "2027-01-01",
+    "timezone": "Europe/London"
+  },
+  "strings": {
+    "index.html": [
+      "EV Tariff Guide 2026 | Best Smart EV Charging Tariffs UK",
+      "best EV tariffs in the UK for 2026",
+      "best EV tariff 2026"
+    ],
+    "best-octopus-go-alternative.html": [
+      "Best Octopus Go Alternative 2026",
+      "best EV tariff UK 2026",
+      "Alternative 2026</h1>",
+      "strongest alternative to Octopus Go in 2026",
+      "Best Octopus Intelligent Go Alternatives 2026"
+    ],
+    "best-octopus-intelligent-go-alternatives.html": [
+      "Best Octopus Intelligent Go Alternatives 2026",
+      "best Octopus Intelligent Go alternatives in 2026",
+      "EV off-peak charging 2026",
+      "strongest alternative to Octopus Intelligent Go in 2026",
+      "Best Octopus Go Alternative 2026"
+    ],
+    "edf-go-electric-review.html": [
+      "EDF Go Electric Review 2026"
+    ]
+  }
+}

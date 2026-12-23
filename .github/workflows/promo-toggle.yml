@@ -1,9 +1,11 @@
 name: Dated copy toggles
 
-# Two date-driven rewrites, run together each morning:
+# Three date-driven rewrites, run together each morning:
 #   1. the EDF referral promo copy (promo.config.json)
 #   2. the VAT state — 5%, the 0% window from 1 Oct 2026 to 31 Mar 2027, then 5%
 #      again (vat.config.json)
+#   3. the year in page titles and headlines, rolled over on 1 January
+#      (year.config.json)
 # Dates live in those config files; edit them rather than this workflow.
 
 on:
@@ -16,6 +18,8 @@ on:
       - 'vat.config.json'
       - 'scripts/apply-promo.py'
       - 'scripts/apply-vat.py'
+      - 'year.config.json'
+      - 'scripts/apply-year.py'
 
 permissions:
   contents: write
@@ -32,6 +36,9 @@ jobs:
       - name: Apply the correct VAT state
         run: python3 scripts/apply-vat.py
 
+      - name: Apply the year rollover
+        run: python3 scripts/apply-year.py
+
       - name: Commit if the copy changed
         run: |
           if git diff --quiet; then
@@ -40,5 +47,5 @@ jobs:
           fi
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "Auto-update dated copy (promo + VAT) for $(date -u +%Y-%m-%d)"
+          git commit -am "Auto-update dated copy (promo, VAT, year) for $(date -u +%Y-%m-%d)"
           git push
