@@ -78,7 +78,7 @@
    "name": "Can I use Axle with an EV tariff like Intelligent Octopus Go or EDF Go Electric?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Axle says it works with any supplier and most tariffs, and that the only bar is a tariff that already controls your battery. Smart EV tariffs are a grey area, so read your tariff's terms first. On Intelligent Octopus Go, Axle advises leaving short-notice events off, and I'd do the same on Go Electric with Smart Charging enabled."
+    "text": "Axle says it works with any supplier and most tariffs, and that the only bar is a tariff that already controls your battery. Its tariff compatibility article covers the EV tariffs: on Intelligent Octopus Go keep short-notice events off, because that tariff doesn't allow DFS; EDF Go Electric works, but check EDF's DFS terms before enabling short-notice events. Read your own tariff's terms as well."
    }
   },
   {
@@ -326,7 +326,7 @@
     <h2 id="elig-heading">The catches that stop people getting the credit</h2>
     <div class="check-grid">
       <div class="check-item no"><h3>An unsupported inverter</h3><p>Axle lists Tesla Powerwall, Enphase, Sonnen, Sunsynk, myenergi Libbi, Powervault, Huawei, Growatt, Duracell, Puredrive, Sofar, GoodWe, Sungrow and Victron as not supported.</p></div>
-      <div class="check-item no"><h3>A tariff that already controls your battery</h3><p>Axle says you can't join on one. Supplier-run battery tariffs are the usual case. Check your own tariff's terms.</p></div>
+      <div class="check-item no"><h3>A tariff that already controls your battery</h3><p>Axle says you can't join on one. Supplier-run battery tariffs are the usual case. Axle's <a href="https://help.axle.energy/en/articles/10192962" target="_blank" rel="noopener">tariff compatibility article</a> lists the common ones.</p></div>
       <div class="check-item no"><h3>No working smart meter</h3><p>Axle needs half-hourly export readings to pay you for events.</p></div>
       <div class="check-item no"><h3>Custom control on its own</h3><p>Home Assistant, Predbat or your own scripts don't make an unsupported inverter eligible. The inverter still has to be on Axle's list.</p></div>
       <div class="check-item no"><h3>GivEnergy and the £25</h3><p>GivEnergy owners don't get the £25. Axle covers GivEnergy Premium instead, and event pay is unaffected.</p></div>
@@ -385,8 +385,8 @@
     <p>I've been with Axle for thirteen months. So far it has paid me <strong>just over £240</strong>, and in the interests of honesty, <strong>£50 of that came from two friends signing up through my referral link</strong>. The rest is event pay and the monthly minimum, from a battery I mostly charge overnight on an EV tariff. It's not going to pay the mortgage, but it's money for doing something the battery would otherwise sit through.</p>
     <p>I've run Axle alongside both <a href="/best-octopus-intelligent-go-alternatives">Intelligent Octopus Go</a> and, more recently, <a href="/edf-go-electric-review">EDF Go Electric</a>, and haven't had a single issue with either. The terms around smart tariffs aren't especially clear, though, so here's how I've played it:</p>
     <ul class="changelog" style="color:#3a4f65; font-size:0.9rem;">
-      <li><strong>Intelligent Octopus Go:</strong> Axle's advice is to leave short-notice events switched off. You can still take part in standard events without registering for DFS, and you can still do Octopus Saving Sessions.</li>
-      <li><strong>EDF Go Electric:</strong> less clear. The safe course is not to opt into short-notice events if you have EDF's Smart Charging enabled.</li>
+      <li><strong>Intelligent Octopus Go:</strong> <a href="https://help.axle.energy/en/articles/10192962" target="_blank" rel="noopener">Axle's advice</a> is to leave short-notice events switched off, because Intelligent Octopus Go doesn't allow DFS. You can still take part in standard events, which aren't DFS, and Axle confirms you can still do Octopus Saving Sessions as long as short-notice events are off.</li>
+      <li><strong>EDF Go Electric:</strong> <a href="https://help.axle.energy/en/articles/10192962" target="_blank" rel="noopener">Axle says</a> it works, and to check EDF's terms on DFS before turning on short-notice events. I haven't, and wouldn't with Smart Charging enabled.</li>
       <li><strong>Either way:</strong> standard events and the £10 minimum carry on regardless.</li>
     </ul>
     <div class="alert">⚠️ <strong>Read your own tariff's terms.</strong> I'm sharing what's worked for me, not promising everyone will be in the same position. If your tariff controls your battery, Axle won't let you join; if it merely schedules your car, as the EV tariffs on this site do, it has been fine for me.</div>
@@ -408,7 +408,7 @@
     <details><summary>Do GivEnergy owners get the £25?</summary><p>No. For GivEnergy inverters Axle pays for your GivEnergy Premium subscription instead, for as long as you're a member. You still get £1 per kWh for events and the £10 monthly minimum.</p></details>
     <details><summary>Which batteries work with Axle Energy?</summary><p>It's the inverter that counts, not the battery. Axle supports GivEnergy, Fox ESS, AlphaESS, Sigenergy, SolaX, Solis and SolarEdge, with EcoFlow, LuxPower and Hanchu in beta. Tesla Powerwall, Enphase, Sonnen, Sunsynk, myenergi Libbi, Huawei, Growatt and several others are not supported.</p></details>
     <details><summary>How much does Axle Energy pay?</summary><p>£1 per kWh you export during an event, on top of your normal export (SEG) payment, with a guaranteed minimum of £10 a month. A typical home sees three to six events a month, each about an hour. I've made just over £240 in thirteen months, including £50 from referrals.</p></details>
-    <details><summary>Can I use Axle with an EV tariff like Intelligent Octopus Go or EDF Go Electric?</summary><p>Axle says it works with any supplier and most tariffs, and that the only bar is a tariff that already controls your battery. Smart EV tariffs are a grey area, so read your tariff's terms first. On Intelligent Octopus Go, Axle advises leaving short-notice events off, and I'd do the same on Go Electric with Smart Charging enabled.</p></details>
+    <details><summary>Can I use Axle with an EV tariff like Intelligent Octopus Go or EDF Go Electric?</summary><p>Axle says it works with any supplier and most tariffs, and that the only bar is a tariff that already controls your battery. Its <a href="https://help.axle.energy/en/articles/10192962" target="_blank" rel="noopener">tariff compatibility article</a> covers the EV tariffs: on Intelligent Octopus Go keep short-notice events off, because that tariff doesn't allow DFS; EDF Go Electric works, but check EDF's DFS terms before enabling short-notice events. Read your own tariff's terms as well.</p></details>
     <details><summary>Can I leave Axle Energy?</summary><p>Yes, at any time from your account, with no exit fee. You keep everything you've earned.</p></details>
   </div>
 </section>
