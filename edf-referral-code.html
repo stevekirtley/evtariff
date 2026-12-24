@@ -35,166 +35,67 @@
   ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
 <style>
-  :root {
-    --bg: #f7f9fc; --white: #ffffff; --border: #e4e9f0; --border-soft: #f0f4f8;
-    --text: #1a2332; --muted: #5e7085; --light: #98a6b5;
-    --edf: #0072ce; --edf-light: #eff6ff; --edf-border: #bfdbfe;
-    --green: #059669; --green-light: #ecfdf5; --green-border: #a7f3d0;
-    --amber: #b45309; --amber-light: #fffbeb; --amber-border: #fde68a;
-    --teal: #0ea5e9; --teal-light: #f0f9ff; --teal-border: #bae6fd;
-    --radius: 14px; --radius-sm: 8px;
-    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.04);
-    --shadow: 0 2px 6px rgba(0,0,0,0.06), 0 6px 20px rgba(0,0,0,0.06);
-    --shadow-hover: 0 6px 16px rgba(0,0,0,0.09), 0 16px 36px rgba(0,0,0,0.08);
-    --display: 'Plus Jakarta Sans', sans-serif; --body: 'Inter', sans-serif;
-  }
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body { background: var(--bg); color: var(--text); font-family: var(--body); font-size: 1rem; line-height: 1.7; -webkit-font-smoothing: antialiased; }
-  .container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
-  a { color: var(--edf); } a:hover { text-decoration: underline; }
-
-  nav { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
-  nav .inner { max-width: 860px; margin: 0 auto; padding: 13px 24px; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
-  nav .logo { font-family: var(--display); font-size: 0.9rem; font-weight: 700; color: var(--text); flex: 1; white-space: nowrap; text-decoration: none; }
-  nav a { font-size: 0.78rem; font-weight: 500; color: var(--muted); padding: 5px 11px; border-radius: 20px; white-space: nowrap; text-decoration: none; }
-  nav a:hover { background: var(--bg); color: var(--text); }
-
-  header { background: linear-gradient(140deg, #eef6ff 0%, #e8f3fe 40%, #edfaf4 100%); border-bottom: 1px solid var(--border); padding: 60px 0 52px; }
-  .hero-eyebrow { display: inline-flex; align-items: center; gap: 6px; background: var(--green-light); border: 1px solid var(--green-border); color: var(--green); font-size: 0.75rem; font-weight: 600; padding: 4px 12px; border-radius: 20px; margin-bottom: 20px; }
-  h1 { font-family: var(--display); font-size: clamp(1.9rem, 5vw, 3rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 16px; }
-  h1 .edf { color: var(--edf); }
-  .hero-sub { font-size: 1.05rem; color: var(--muted); max-width: 620px; margin-bottom: 28px; line-height: 1.65; }
-  .badge-row { display: flex; gap: 8px; flex-wrap: wrap; }
-  .badge { font-size: 0.74rem; font-weight: 600; padding: 4px 12px; border-radius: 20px; }
-  .badge-blue  { background: var(--edf-light);  color: var(--edf);   border: 1px solid var(--edf-border); }
-  .badge-green { background: var(--green-light); color: var(--green); border: 1px solid var(--green-border); }
-  .badge-amber { background: var(--amber-light);  color: var(--amber); border: 1px solid var(--amber-border); }
-  .byline { font-size: 0.8rem; color: var(--muted); margin-top: 18px; }
-
-  section { padding: 52px 0; }
-  h2 { font-family: var(--display); font-size: clamp(1.3rem, 3.2vw, 1.7rem); font-weight: 700; letter-spacing: -0.015em; line-height: 1.25; margin-bottom: 12px; }
-  h3 { font-family: var(--display); font-size: 0.95rem; font-weight: 600; margin-bottom: 6px; }
-  p { margin-bottom: 16px; color: #3a4f65; } p:last-child { margin-bottom: 0; }
-  strong { color: var(--text); font-weight: 600; }
-  .section-label { font-size: 0.7rem; font-weight: 700; color: var(--teal); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 10px; }
-  .divider { height: 1px; background: var(--border); }
-
-  .callout { background: var(--teal-light); border: 1px solid var(--teal-border); border-left: 4px solid var(--teal); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 18px 22px; margin: 22px 0; }
-  .callout p { color: var(--text); margin: 0; }
-  .alert { background: var(--amber-light); border: 1px solid var(--amber-border); border-radius: var(--radius-sm); padding: 14px 18px; font-size: 0.82rem; color: #92400e; margin: 20px 0; line-height: 1.65; }
-
-  /* Draft-only markers: delete every .todo before publishing */
-
-  .answer-box { background: var(--white); border: 1.5px solid var(--edf-border); border-radius: var(--radius); padding: 26px 28px; box-shadow: var(--shadow); }
-  .answer-box ul { margin: 12px 0 0 20px; color: #3a4f65; }
-  .answer-box li { margin-bottom: 6px; }
-
-  .referral-card { background: var(--edf-light); border: 1.5px solid var(--edf-border); border-radius: var(--radius); padding: 24px; text-decoration: none; display: block; margin: 22px 0 10px; box-shadow: var(--shadow-sm); transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
-  .referral-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); border-color: var(--edf); text-decoration: none; }
-  .referral-card .provider { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--edf); margin-bottom: 6px; }
-  .referral-card h3 { font-size: 1.05rem; color: var(--text); }
-  .referral-card p { font-size: 0.82rem; color: var(--muted); margin-bottom: 14px; }
-  .referral-credit { display: inline-flex; font-size: 0.86rem; font-weight: 600; padding: 9px 16px; border-radius: 8px; background: var(--edf); color: #fff; }
-  .link-copy { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 0.82rem; color: var(--muted); }
-  .link-copy code { background: var(--white); border: 1px solid var(--border); border-radius: 6px; padding: 4px 8px; font-size: 0.8rem; color: var(--text); word-break: break-all; }
-  .link-copy button { background: var(--white); border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; font-size: 0.78rem; cursor: pointer; font-family: var(--body); }
-
-  .step-list { margin: 18px 0; }
-  .step { display: flex; gap: 14px; margin-bottom: 14px; align-items: flex-start; }
-  .step-num { font-size: 0.7rem; font-weight: 700; color: var(--edf); background: var(--edf-light); border: 1.5px solid var(--edf-border); border-radius: 6px; padding: 3px 9px; flex-shrink: 0; margin-top: 2px; }
-  .step p { margin: 0; font-size: 0.9rem; }
-
-  .check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 22px 0; }
-  @media (max-width: 560px) { .check-grid { grid-template-columns: 1fr; } }
-  .check-item { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow-sm); }
-  .check-item h3 { font-size: 0.88rem; }
-  .check-item p { font-size: 0.82rem; color: var(--muted); margin: 0; line-height: 1.6; }
-  .check-item.no h3::before { content: "✗ "; color: #dc2626; }
-  .check-item.yes h3::before { content: "✓ "; color: var(--green); }
-
-  .data-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
-  .data-table th { font-family: var(--display); font-size: 0.82rem; font-weight: 700; padding: 13px 16px; text-align: left; border-bottom: 2px solid var(--border); background: #f8fafc; }
-  .data-table td { padding: 11px 16px; border-bottom: 1px solid var(--border-soft); color: #3a4f65; vertical-align: top; line-height: 1.55; }
-  .data-table tr:last-child td { border-bottom: none; }
-  .data-table tr.current td { background: var(--green-light); }
-  .table-note { font-size: 0.74rem; color: var(--light); margin-top: 12px; line-height: 1.75; }
-  .val-good { color: var(--green); font-weight: 500; }
-
-  .postcode-row { display: flex; gap: 10px; align-items: center; margin-bottom: 18px; flex-wrap: wrap; }
-  .postcode-row label { font-size: 0.85rem; font-weight: 600; }
-  .postcode-row input { background: var(--white); border: 1.5px solid var(--border); color: var(--text); padding: 9px 14px; font-family: var(--body); font-size: 0.88rem; width: 140px; border-radius: var(--radius-sm); outline: none; text-transform: uppercase; }
-  .postcode-row input:focus { border-color: var(--edf); box-shadow: 0 0 0 3px rgba(0,114,206,0.1); }
-  .postcode-row button { background: var(--edf); color: #fff; border: none; padding: 9px 18px; font-family: var(--body); font-size: 0.85rem; font-weight: 600; border-radius: var(--radius-sm); cursor: pointer; }
-  #postcode-status { font-size: 0.8rem; color: var(--green); font-weight: 500; }
-
-  .faq details { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-sm); margin-bottom: 10px; box-shadow: var(--shadow-sm); }
-  .faq summary { cursor: pointer; padding: 14px 18px; font-family: var(--display); font-weight: 600; font-size: 0.92rem; list-style: none; }
-  .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::after { content: "+"; float: right; color: var(--muted); }
-  .faq details[open] summary::after { content: "–"; }
-  .faq details p { padding: 0 18px 16px; font-size: 0.88rem; margin: 0; }
-
-  .also-see { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; margin: 24px 0; box-shadow: var(--shadow-sm); }
-  .also-see p { margin: 0; font-size: 0.88rem; }
-  .gas-panel { background: var(--white); border: 1.5px solid var(--border); border-left: 4px solid var(--amber); border-radius: 0 var(--radius) var(--radius) 0; padding: 22px 24px; margin: 28px 0; box-shadow: var(--shadow-sm); }
-  .gas-panel h3 { font-size: 1.05rem; margin-bottom: 8px; }
-  .gas-panel p { font-size: 0.9rem; margin-bottom: 12px; }
-  .gas-panel .gas-code { font-family: var(--display); font-weight: 800; letter-spacing: 0.05em; background: var(--amber-light); border: 1px dashed var(--amber-border); border-radius: 6px; padding: 1px 8px; color: var(--text); }
-  .gas-panel .more { font-weight: 600; text-decoration: none; }
-  .tip { background: var(--green-light); border: 1px solid var(--green-border); border-left: 4px solid var(--green); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 18px 22px; margin: 22px 0; }
-  .tip p { color: var(--text); margin: 0; }
-  .changelog { font-size: 0.82rem; color: var(--muted); margin-left: 18px; }
-  .changelog li { margin-bottom: 4px; }
-
-  footer { background: #f1f5f9; border-top: 1px solid var(--border); padding: 36px 0; }
-  footer p { font-size: 0.77rem; color: var(--light); text-align: center; line-height: 2; }
-  footer a { color: var(--muted); }
-
-  @media (max-width: 640px) {
-    .container { padding: 0 16px; }
-    nav .inner { padding: 12px 16px; } nav a { font-size: 0.72rem; padding: 4px 8px; }
-    header { padding: 36px 0 32px; } h1 { font-size: 1.9rem; }
-    .hero-sub { font-size: 0.95rem; } section { padding: 36px 0; } h2 { font-size: 1.3rem; }
-    .answer-box { padding: 20px; }
-    .postcode-row { flex-direction: column; align-items: flex-start; gap: 8px; }
-    .postcode-row input, .postcode-row button { width: 100%; }
-    .data-table th, .data-table td { padding: 9px 10px; font-size: 0.8rem; }
-  }
-  @media (max-width: 480px) { nav a:not(:first-of-type) { display: none; } }
+  /* EDF referral page only. Shared tokens and components live in /site.css. */
+  .data-table tr.current > * { background: var(--green-light); }
+  .mt { margin-top: 28px; }
+  .bullets { margin: 0 0 16px 20px; }
+  .bullets li { margin-bottom: 6px; max-width: 72ch; }
+  .small-note { font-size: 14px; color: var(--muted); margin-top: 14px; }
+  .answer-box ul { margin-top: 16px; }
+  .answer-box .quote-btn, .answer-box .referral-card { margin-top: 4px; }
+  .gas-panel { background: var(--white); border: 1px solid var(--line); border-left: 4px solid var(--amber); border-radius: 0 var(--radius) var(--radius) 0; padding: 20px 22px; margin: 28px 0; }
+  .gas-panel h3 { font-size: 18px; margin-bottom: 8px; }
+  .gas-panel p { font-size: 15px; margin-bottom: 12px; }
+  .gas-panel .gas-code { font-weight: 800; letter-spacing: 0.05em; background: var(--amber-bg); border: 1px solid var(--amber-line); border-radius: 3px; padding: 1px 8px; white-space: nowrap; }
+  .gas-panel .more { font-weight: 600; }
 </style>
 </head>
 <body>
 
-<nav aria-label="Page navigation">
-  <div class="inner">
-    <a class="logo" href="/">⚡ EV Tariff Guide</a>
-    <a href="#how-it-works">How it works</a>
-    <a href="#eligibility">Who qualifies</a>
-    <a href="#tariff">Which tariff</a>
-    <a href="#history">Offer history</a>
-    <a href="#faq">FAQ</a>
+<div class="top"></div>
+<header class="site-header">
+  <div class="wrap mast">
+    <a class="brand" href="/" aria-label="EV Tariff Guide, home"><span class="brand-mark" aria-hidden="true">EV<span>&#8599;</span></span><span class="brand-type" aria-hidden="true">Tariff<strong>Guide</strong></span></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/ev-tariff-comparison">Compare tariffs</a>
+      <a href="/#guides">Switching guides</a>
+      <a href="/edf-go-electric-review">EV tariff reviews</a>
+    </nav>
   </div>
-</nav>
+</header>
 
-<header>
+<div class="pagehead-band">
   <div class="container">
-    <div class="hero-eyebrow">✓ Checked 21 November 2026 · Offer ends 5 January 2027</div>
+    <div class="datebar">
+      <span><a href="/">Home</a> / EDF referral code</span>
+      <span>Updated 21 November 2026</span>
+    </div>
+    <div class="pagehead">
+    <div class="kicker">✓ Checked 21 November 2026 · Offer ends 5 January 2027</div>
     <h1><span class="edf">EDF Referral Code</span><br>£75 credit until 5 January 2027</h1>
-    <p class="hero-sub">There's no EDF promo code to type. EDF's switching bonus comes from a <strong>referral link</strong> from an existing customer. Join through one between 16 November 2026 and 5 January 2027 and you get <strong>£75 of bill credit</strong> (£50 as standard). This page covers who qualifies, when the credit lands, and which EDF tariff to pick once you're in, from someone who's been an EDF customer since May 2026.</p>
+    <p class="lede">There's no EDF promo code to type. EDF's switching bonus comes from a <strong>referral link</strong> from an existing customer. Join through one between 16 November 2026 and 5 January 2027 and you get <strong>£75 of bill credit</strong> (£50 as standard). This page covers who qualifies, when the credit lands, and which EDF tariff to pick once you're in, from someone who's been an EDF customer since May 2026.</p>
     <div class="badge-row">
       <span class="badge badge-green">£75 for you</span>
       <span class="badge badge-blue">No code needed</span>
       <span class="badge badge-amber">Bill credit, not cash</span>
     </div>
     <p class="byline">By <a href="/">Steve Kirtley</a>, EDF Go Electric customer and author of the <a href="/edf-home-assistant-integration">EDF Home Assistant integration</a> · Updated 21 November 2026</p>
+    </div>
+    <nav class="toc" aria-label="On this page">
+      <span>On this page:</span>
+      <a href="#how-it-works">How it works</a>
+      <a href="#eligibility">Who qualifies</a>
+      <a href="#tariff">Which tariff</a>
+      <a href="#history">Offer history</a>
+      <a href="#faq">FAQ</a>
+    </nav>
   </div>
-</header>
+</div>
 
-<main>
+<main class="article prose">
 
 <section aria-labelledby="answer-heading">
   <div class="container">
@@ -213,7 +114,7 @@
         <div class="provider">EDF Energy · Refer a Friend</div>
         <h3>Get a quote with £75 credit</h3>
         <p>Gas and electricity, or one fuel only · Any EDF tariff · Opens edfenergy.com</p>
-        <span class="referral-credit">⚡ Get £75 credit when you switch →</span>
+        <span class="referral-credit">Get £75 credit when you switch →</span>
       </a>
       <div class="link-copy">
         Or copy it: <code id="ref-link">https://edfenergy.com/quote/refer-a-friend/massive-sun-7007</code>
@@ -242,7 +143,7 @@
     <!-- TODO: add your own timeline here with screenshots: the date you switched, the date the switch completed, the date of your first Direct Debit and the date a referral credit landed (yours or a friend's). Crop out account numbers. Real dates and a screenshot are what put this page above the referral-link sites. -->
 
     <div class="tip">
-      <p>💡 <strong>Top tip: want your credit before your first bill?</strong> Pay any amount, even £1, by debit or credit card as soon as your switch completes. You'll get your referral credit the next day.</p>
+      <p><strong>Top tip: want your credit before your first bill?</strong> Pay any amount, even £1, by debit or credit card as soon as your switch completes. You'll get your referral credit the next day.</p>
     </div>
 
     <div class="callout">
@@ -270,7 +171,7 @@
       <div class="check-item yes"><h3>Prepayment meters</h3><p>Still eligible. Once EDF emails to say the credit is applied, contact them and they'll send it to your meter.</p></div>
     </div>
 
-    <div class="alert">⚠️ <strong>Switching by phone?</strong> Give the referral link (or the referrer's account email) on your <em>first</em> call. EDF won't add a referral later if it wasn't declared on that call. Forgot the link online? Contact EDF after your first Direct Debit and it can apply it manually.</div>
+    <div class="alert"><strong>Switching by phone?</strong> Give the referral link (or the referrer's account email) on your <em>first</em> call. EDF won't add a referral later if it wasn't declared on that call. Forgot the link online? Contact EDF after your first Direct Debit and it can apply it manually.</div>
   </div>
 </section>
 
@@ -282,7 +183,7 @@
     <h2 id="tariff-heading">Which EDF tariff should you pick?</h2>
     <p>The referral credit is a one-off. The tariff you choose matters far more over a year. Here's how I'd choose.</p>
 
-    <h3 style="margin-top:24px;">You have an EV (or a home battery or heat pump you can run overnight)</h3>
+    <h3 class="mt">You have an EV (or a home battery or heat pump you can run overnight)</h3>
     <p><strong>EDF Go Electric</strong> gives your whole home <span class="vat" data-ex="6.66" data-dp="2">6.66</span>p/kWh from 23:00 to 06:00, works with any car or charger, and has an optional Smart Charging add-on that pays £5 a month in bill credit. You switch on the standard variable tariff through the referral link first, then move to Go Electric in your account once EDF can see half-hourly smart meter readings. Enter your postcode for your region's day rate and standing charge:</p>
 
     <div class="postcode-row" role="search">
@@ -292,8 +193,9 @@
       <span id="postcode-status" role="status" aria-live="polite"></span>
     </div>
 
-    <div style="overflow-x:auto;">
-      <table class="data-table" aria-label="EDF Go Electric rates">
+    <p class="scroll-hint">Scroll the table sideways to see every column.</p>
+    <div class="table-scroll" tabindex="0" aria-label="EDF Go Electric rates">
+      <table class="data-table">
         <thead><tr><th scope="col"></th><th scope="col">Go Electric 12m</th><th scope="col">Go Electric 18m</th></tr></thead>
         <tbody>
           <tr><td>Off-peak (23:00–06:00)</td><td class="val-good" colspan="2"><span class="vat" data-ex="6.66" data-dp="2">6.66</span>p/kWh on both</td></tr>
@@ -306,21 +208,21 @@
     <p class="table-note">Rates from EDF's API, pulled 16 November 2026 (EDF_EV_FIX_GOELEC_12M_V3_HH, EDF_EV_FIX_GOELEC_18M_V5_HH), <span id="vat-basis">shown at the current 0% VAT on domestic electricity (due to return to 5% on 1 August 2027)</span>. Always check your quote before switching.</p>
 
     <div class="also-see">
-      <p>💡 Coming from Octopus? I compare it directly in <a href="/best-octopus-intelligent-go-alternatives">Intelligent Go alternatives</a> and <a href="/best-octopus-go-alternative">Octopus Go alternative</a>, and every EV tariff from Octopus, EDF and E.ON Next is in the <a href="/ev-tariff-comparison">full comparison</a>.</p>
+      <p>Coming from Octopus? I compare it directly in <a href="/best-octopus-intelligent-go-alternatives">Intelligent Go alternatives</a> and <a href="/best-octopus-go-alternative">Octopus Go alternative</a>, and every EV tariff from Octopus, EDF and E.ON Next is in the <a href="/ev-tariff-comparison">full comparison</a>.</p>
     </div>
 
-    <h3 style="margin-top:28px;">You don't have an EV</h3>
+    <h3 class="mt">You don't have an EV</h3>
     <p>Your choice is between EDF's tracker, its fixed deals and the standard variable tariff (the price cap). EDF's <strong>Simply Tracker</strong> follows the Ofgem price cap's unit rate and takes 6.85p a day off each fuel's standing charge, about £25 a year per fuel. That's a fixed saving per day, not per kWh, so how much it's worth to you depends on what you're comparing it with.</p>
     <!-- TODO: pull Simply Tracker, the current fixed tariffs and the standard variable tariff from the EDF API (the same way as the EV pages) and add a regional table with a postcode lookup here, plus an "annual cost at 2,700 kWh" row (Ofgem's typical household electricity figure). -->
 
     <div class="gas-panel" id="gas">
-      <h3>🔥 What about gas?</h3>
+      <h3>What about gas?</h3>
       <p>For me, moving my gas to Fuse Energy made more financial sense. Fuse beat EDF on both the standing charge and the unit rate, and offered a longer fix. When I switched on 26 May 2026 I got 6.78p/kWh and a 20.74p/day standing charge on a 15-month fix. That tariff is no longer available to new customers, and prices are changing regularly, so get your own quote.</p>
       <p>Fuse also runs a referral scheme. Get a quote at <a href="https://www.fuseenergy.com" target="_blank" rel="noopener">fuseenergy.com</a>, and if you switch, enter my code <span class="gas-code">STEVE25217</span> during sign-up and we'll each get £25 credit.</p>
       <a class="more" href="/fuse-energy-referral-code">Find out more about the Fuse referral →</a>
     </div>
 
-    <h3 style="margin-top:28px;">Flextras: free, and worth joining</h3>
+    <h3 class="mt">Flextras: free, and worth joining</h3>
     <p>Once you're with EDF, join <a href="https://www.edfenergy.com/flextras-rewards" target="_blank" rel="noopener">Flextras</a> in the app. It's free, runs separately from the referral, and gives you a 12-month tastecard and free-electricity events (Power Perks on Go Electric, Weekend Saver on standard tariffs).</p>
   </div>
 </section>
@@ -332,8 +234,9 @@
     <div class="section-label">Offer history</div>
     <h2 id="history-heading">EDF referral reward history</h2>
     <p>EDF boosts the reward a couple of times a year. If you're not in a hurry, it can pay to wait for a boost. I update this table when the offer changes.</p>
-    <div style="overflow-x:auto;">
-      <table class="data-table" aria-label="EDF referral reward history">
+    <p class="scroll-hint">Scroll the table sideways to see every column.</p>
+    <div class="table-scroll" tabindex="0" aria-label="EDF referral reward history">
+      <table class="data-table">
         <thead><tr><th scope="col">Period</th><th scope="col">New customer gets</th><th scope="col">Referrer gets</th></tr></thead>
         <tbody>
           <tr class="current"><td><strong>16 Nov 2026 – 5 Jan 2027</strong> (festive offer, now)</td><td><strong>£75</strong></td><td>£100</td></tr>
@@ -376,10 +279,10 @@
       <div class="provider">EDF Energy · Refer a Friend</div>
       <h3>Get a quote with £75 credit</h3>
       <p>I receive £100 bill credit when you switch. You pay nothing extra.</p>
-      <span class="referral-credit">⚡ Get £75 credit when you switch →</span>
+      <span class="referral-credit">Get £75 credit when you switch →</span>
     </a>
 
-    <h3 style="margin-top:32px;">Page changelog</h3>
+    <h3 class="mt">Page changelog</h3>
     <ul class="changelog">
       <li><strong>21 November 2026:</strong> added a tip for getting the referral credit sooner.</li>
       <li><strong>21 November 2026:</strong> page published. Checked against EDF's Refer a Friend page and terms, and the festive offer (£75 / £100 until 5 January 2027).</li>
@@ -389,8 +292,9 @@
 
 </main>
 
-<footer>
+<footer class="site-footer">
   <div class="container">
+    <p class="footer-brand">EV Tariff Guide</p>
     <p>
       Written by Steve Kirtley · Updated 21 November 2026<br>
       This page contains my EDF referral link. When you switch with it, I get £100 bill credit and you get £75 (promotional rates until 5 January 2027, normally £50 each). EV Tariff Guide is independent and not affiliated with EDF Energy. Check EDF's own terms before switching.<br>
@@ -441,7 +345,7 @@ function lookupPostcode() {
   const m = raw.match(/^([A-Z]{1,2})\d/);
   if (!m) { status.textContent = 'Postcode format not recognised.'; return; }
   const dno = POSTCODE_DNO[m[1]] || POSTCODE_DNO[m[1][0]];
-  if (!dno) { status.textContent = '⚠ Region not found, showing national ranges.'; return; }
+  if (!dno) { status.textContent = 'Region not found, showing national ranges.'; return; }
   const [sc12, pk12, sc18, pk18, label] = REGION_DATA[dno];
   const v = vatFactor();
   document.getElementById('edf12-peak').textContent = (pk12 * v).toFixed(2) + 'p/kWh';

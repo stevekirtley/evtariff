@@ -60,7 +60,8 @@
   .empty { padding: 30px 24px; text-align: center !important; color: var(--muted); }
   .meta { margin-top: 16px; }
   @media (max-width: 900px) {
-    .compare-layout { grid-template-columns: 1fr; gap: 18px; }
+    .compare-layout { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .compare-layout > * { min-width: 0; }
     .filters { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
     .filters h2, .filters h3, .filters .vat-hint, .filters .qintro, .filters .q, .filters .hiddencount { grid-column: 1 / -1; }
     .result { padding: 16px 18px; }
