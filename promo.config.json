@@ -24,10 +24,6 @@
                 "on": "Real rates, postcode lookups, up to £75 switching bonuses.\">"
             },
             {
-                "off": "<div class=\"val\">£50</div>\n        <div class=\"label\">EDF switching bonus</div>",
-                "on": "<div class=\"val\">£75</div>\n        <div class=\"label\">EDF switching bonus (until {end_short})</div>"
-            },
-            {
                 "off": "Always verify current rates before switching. EDF referral links earn me a referral credit and give you a £50 switching bonus.</p>",
                 "on": "Always verify current rates before switching. EDF referral links earn me £{referrer} and currently give you a £75 switching bonus (promotional rate until {end_long}).</p>"
             },
@@ -50,8 +46,8 @@
                 "on": "<span class=\"badge badge-red\">£75 Switching Bonus</span>"
             },
             {
-                "off": "<td>Switching bonus</td>\n            <td class=\"val-good\">£50 (via referral link)</td>\n            <td class=\"val-good edf-both\" colspan=\"2\">£50 (via referral link)</td>",
-                "on": "<td>Switching bonus</td>\n            <td class=\"val-good\">£50 (via referral link)</td>\n            <td class=\"val-good edf-both\" colspan=\"2\">£75 until {end_short} (via referral link)</td>"
+                "off": "<th scope=\"row\">Switching bonus</th>\n            <td class=\"val-good\">£50 (via referral link)</td>\n            <td class=\"val-good edf-both\" colspan=\"2\">£50 (via referral link)</td>",
+                "on": "<th scope=\"row\">Switching bonus</th>\n            <td class=\"val-good\">£50 (via referral link)</td>\n            <td class=\"val-good edf-both\" colspan=\"2\">£75 until {end_short} (via referral link)</td>"
             },
             {
                 "off": "<h2 id=\"switch-heading\">Switch to EDF and get a £50 switching bonus</h2>",
@@ -66,12 +62,12 @@
                 "on": "aria-label=\"Switch to EDF Go Electric and get a £75 switching bonus\""
             },
             {
-                "off": "<span class=\"referral-credit\">⚡ Get £50 switching bonus →</span>",
-                "on": "<span class=\"referral-credit\">⚡ Get £75 switching bonus →</span>"
+                "off": "<span class=\"referral-credit\">Get £50 switching bonus →</span>",
+                "on": "<span class=\"referral-credit\">Get £75 switching bonus →</span>"
             },
             {
-                "off": "<div class=\"alert\">⚠️ The £50 switching bonus is applied to your account after your first bill is issued. I receive a separate referral credit when you switch using my link.",
-                "on": "<div class=\"alert\">⚠️ The £75 EDF switching bonus (£50 from Octopus) is applied to your account after your first bill is issued. The EDF £75 rate is promotional and applies until {end_long}. I receive a separate referral credit when you switch using my link."
+                "off": "<div class=\"alert\">The £50 switching bonus is applied to your account after your first bill is issued. I receive a separate referral credit when you switch using my link.",
+                "on": "<div class=\"alert\">The £75 EDF switching bonus (£50 from Octopus) is applied to your account after your first bill is issued. The EDF £75 rate is promotional and applies until {end_long}. I receive a separate referral credit when you switch using my link."
             },
             {
                 "off": "You can still get the £50 switching bonus — once processed,",
@@ -128,12 +124,12 @@
                 "on": "aria-label=\"Switch to EDF Go Electric and get a £75 switching bonus\""
             },
             {
-                "off": "<span class=\"referral-credit\">⚡ Get £50 switching bonus →</span>",
-                "on": "<span class=\"referral-credit\">⚡ Get £75 switching bonus →</span>"
+                "off": "<span class=\"referral-credit\">Get £50 switching bonus →</span>",
+                "on": "<span class=\"referral-credit\">Get £75 switching bonus →</span>"
             },
             {
-                "off": "<div class=\"alert\">⚠️ The £50 switching bonus is applied to your account after your first bill is issued. I receive a separate referral credit when you switch using my link.",
-                "on": "<div class=\"alert\">⚠️ The £75 EDF switching bonus (£50 from Octopus) is applied to your account after your first bill is issued. The EDF £75 rate is promotional and applies until {end_long}. I receive a separate referral credit when you switch using my link."
+                "off": "<div class=\"alert\">The £50 switching bonus is applied to your account after your first bill is issued. I receive a separate referral credit when you switch using my link.",
+                "on": "<div class=\"alert\">The £75 EDF switching bonus (£50 from Octopus) is applied to your account after your first bill is issued. The EDF £75 rate is promotional and applies until {end_long}. I receive a separate referral credit when you switch using my link."
             },
             {
                 "off": "call EDF directly on <strong>0333 006 9950</strong> — you can still get the £50 switching bonus.</p>",
@@ -226,8 +222,8 @@
                 "on": "<h3>Get a quote with £75 credit</h3>"
             },
             {
-                "off": "⚡ Get £50 credit when you switch →",
-                "on": "⚡ Get £75 credit when you switch →"
+                "off": "Get £50 credit when you switch →",
+                "on": "Get £75 credit when you switch →"
             },
             {
                 "off": "<tr><td>16 Nov 2026 – 5 Jan 2027 (festive offer)</td><td>£75</td>",
@@ -268,8 +264,8 @@
                 "on": "<h3>Get a quote with £75 credit</h3>"
             },
             {
-                "off": "⚡ Get £50 credit when you switch →",
-                "on": "⚡ Get £75 credit when you switch →"
+                "off": "Get £50 credit when you switch →",
+                "on": "Get £75 credit when you switch →"
             },
             {
                 "off": "we each get £50 bill credit.",

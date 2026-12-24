@@ -77,184 +77,59 @@
   ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
 <style>
-  :root {
-    --bg: #f7f9fc; --white: #ffffff; --border: #e4e9f0; --border-soft: #f0f4f8;
-    --text: #1a2332; --muted: #5e7085; --light: #98a6b5;
-    --oct: #e8341c; --oct-light: #fff4f2; --oct-border: #ffd4ce;
-    --edf: #0072ce; --edf-light: #eff6ff; --edf-border: #bfdbfe;
-    --green: #059669; --green-light: #ecfdf5; --green-border: #a7f3d0;
-    --amber: #b45309; --amber-light: #fffbeb; --amber-border: #fde68a;
-    --teal: #0ea5e9; --teal-light: #f0f9ff; --teal-border: #bae6fd;
-    --radius: 14px; --radius-sm: 8px;
-    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.04);
-    --shadow: 0 2px 6px rgba(0,0,0,0.06), 0 6px 20px rgba(0,0,0,0.06);
-    --shadow-hover: 0 6px 16px rgba(0,0,0,0.09), 0 16px 36px rgba(0,0,0,0.08);
-    --display: 'Plus Jakarta Sans', sans-serif; --body: 'Inter', sans-serif;
-  }
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body { background: var(--bg); color: var(--text); font-family: var(--body); font-size: 1rem; line-height: 1.7; -webkit-font-smoothing: antialiased; }
-  .container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
-  a { color: var(--edf); } a:hover { text-decoration: underline; }
-
-  nav { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
-  nav .inner { max-width: 860px; margin: 0 auto; padding: 13px 24px; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
-  nav .logo { font-family: var(--display); font-size: 0.9rem; font-weight: 700; color: var(--text); flex: 1; white-space: nowrap; }
-  nav a { font-size: 0.78rem; font-weight: 500; color: var(--muted); padding: 5px 11px; border-radius: 20px; transition: background 0.15s, color 0.15s; white-space: nowrap; text-decoration: none; }
-  nav a:hover { background: var(--bg); color: var(--text); }
-
-  header { background: linear-gradient(140deg, #eef6ff 0%, #e8f3fe 40%, #edfaf4 100%); border-bottom: 1px solid var(--border); padding: 60px 0 52px; }
-  .hero-eyebrow { display: inline-flex; align-items: center; gap: 6px; background: var(--amber-light); border: 1px solid var(--amber-border); color: var(--amber); font-size: 0.75rem; font-weight: 600; padding: 4px 12px; border-radius: 20px; margin-bottom: 20px; }
-  h1 { font-family: var(--display); font-size: clamp(1.9rem, 5vw, 3rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 16px; }
-  h1 .oct { color: var(--oct); } h1 .edf { color: var(--edf); }
-  .hero-sub { font-size: 1.05rem; color: var(--muted); max-width: 580px; margin-bottom: 28px; line-height: 1.65; }
-  .badge-row { display: flex; gap: 8px; flex-wrap: wrap; }
-  .badge { font-size: 0.74rem; font-weight: 600; padding: 4px 12px; border-radius: 20px; }
-  .badge-blue  { background: var(--edf-light);  color: var(--edf);   border: 1px solid var(--edf-border); }
-  .badge-green { background: var(--green-light); color: var(--green); border: 1px solid var(--green-border); }
-  .badge-red   { background: var(--oct-light);   color: var(--oct);   border: 1px solid var(--oct-border); }
-  .badge-amber { background: var(--amber-light);  color: var(--amber); border: 1px solid var(--amber-border); }
-
-  section { padding: 52px 0; }
-  h2 { font-family: var(--display); font-size: clamp(1.3rem, 3.2vw, 1.7rem); font-weight: 700; letter-spacing: -0.015em; line-height: 1.25; margin-bottom: 12px; }
-  h3 { font-family: var(--display); font-size: 0.95rem; font-weight: 600; margin-bottom: 6px; }
-  p { margin-bottom: 16px; color: #3a4f65; } p:last-child { margin-bottom: 0; }
-  strong { color: var(--text); font-weight: 600; }
-  .section-label { font-size: 0.7rem; font-weight: 700; color: var(--teal); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 10px; }
-  .divider { height: 1px; background: var(--border); }
-
-  .callout { background: var(--teal-light); border: 1px solid var(--teal-border); border-left: 4px solid var(--teal); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 18px 22px; margin: 22px 0; }
-  .callout p { color: var(--text); margin: 0; }
-  .callout-warn { background: var(--amber-light); border: 1px solid var(--amber-border); border-left: 4px solid var(--amber); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 18px 22px; margin: 22px 0; }
-  .callout-warn p { color: #78350f; margin: 0; }
-
-  .postcode-row { display: flex; gap: 10px; align-items: center; margin-bottom: 22px; flex-wrap: wrap; }
-  .postcode-row label { font-size: 0.85rem; font-weight: 600; }
-  .postcode-row input { background: var(--white); border: 1.5px solid var(--border); color: var(--text); padding: 9px 14px; font-family: var(--body); font-size: 0.88rem; width: 140px; border-radius: var(--radius-sm); outline: none; text-transform: uppercase; transition: border-color 0.2s, box-shadow 0.2s; }
-  .postcode-row input:focus { border-color: var(--edf); box-shadow: 0 0 0 3px rgba(0,114,206,0.1); }
-  .postcode-row button { background: var(--edf); color: #fff; border: none; padding: 9px 18px; font-family: var(--body); font-size: 0.85rem; font-weight: 600; border-radius: var(--radius-sm); cursor: pointer; transition: background 0.15s; }
-  .postcode-row button:hover { background: #005bb5; }
-  #postcode-status { font-size: 0.8rem; color: var(--green); font-weight: 500; }
-
-  .compare-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
-  .compare-table thead tr { background: #f8fafc; }
-  .compare-table th { font-family: var(--display); font-size: 0.84rem; font-weight: 700; padding: 14px 18px; text-align: left; border-bottom: 2px solid var(--border); }
-  .compare-table th.oct-col { color: var(--oct); } .compare-table th.edf-col, .compare-table th.edf-col2 { color: var(--edf); }
-  .compare-table td { padding: 11px 18px; border-bottom: 1px solid var(--border-soft); color: #3a4f65; vertical-align: top; line-height: 1.55; }
-  .compare-table tr:last-child td { border-bottom: none; }
-  .compare-table td:first-child { font-weight: 500; color: var(--muted); font-size: 0.8rem; width: 150px; }
-  .compare-table tr:hover td { background: #fbfcfe; }
-  .val-good { color: var(--green); font-weight: 500; }
-  .val-warn { color: var(--amber); font-weight: 500; }
-  .winner-badge { display: inline-block; font-size: 0.63rem; font-weight: 700; padding: 2px 7px; border-radius: 20px; background: var(--green-light); color: var(--green); border: 1px solid var(--green-border); margin-left: 5px; vertical-align: middle; }
-  .vat-note { display: block; font-size: 0.7rem; font-weight: 400; color: var(--muted); margin-top: 3px; font-style: italic; }
-  .table-note { font-size: 0.74rem; color: var(--light); margin-top: 12px; line-height: 1.75; }
-
-  .referral-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0; }
-  @media (max-width: 560px) { .referral-grid { grid-template-columns: 1fr; } }
-  .referral-card { background: var(--white); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 24px; text-decoration: none; display: block; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; box-shadow: var(--shadow-sm); }
-  .referral-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); text-decoration: none; }
-  .referral-card.oct:hover { border-color: var(--oct); }
-  .referral-card.edf:hover { border-color: var(--edf); }
-  .referral-card .provider { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
-  .referral-card.oct .provider { color: var(--oct); } .referral-card.edf .provider { color: var(--edf); }
-  .referral-card h3 { font-size: 1rem; margin-bottom: 6px; }
-  .referral-card p { font-size: 0.8rem; color: var(--muted); margin-bottom: 16px; }
-  .referral-credit { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 600; padding: 8px 14px; border-radius: 8px; }
-  .referral-card.oct .referral-credit { background: var(--oct-light); color: var(--oct); }
-  .referral-card.edf .referral-credit { background: var(--edf-light); color: var(--edf); }
-  .referral-card.featured { border-color: var(--edf-border); background: var(--edf-light); }
-  .referral-card.featured:hover { border-color: var(--edf); }
-  .referral-card.secondary { opacity: 0.75; }
-  .referral-card.secondary:hover { opacity: 1; }
-  .provider-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
-  .pick-badge { font-size: 0.68rem; font-weight: 700; background: var(--edf); color: #fff; padding: 2px 8px; border-radius: 20px; }
-
-  .alert { background: var(--amber-light); border: 1px solid var(--amber-border); border-radius: var(--radius-sm); padding: 14px 18px; font-size: 0.82rem; color: #92400e; margin: 20px 0; line-height: 1.65; }
-
-  .feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 22px 0; }
-  @media (max-width: 560px) { .feature-grid { grid-template-columns: 1fr; } }
-  .feature-item { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow-sm); }
-  .feature-icon { font-size: 1.35rem; margin-bottom: 10px; display: block; }
-  .feature-item h3 { font-size: 0.88rem; margin-bottom: 5px; }
-  .feature-item p { font-size: 0.81rem; color: var(--muted); line-height: 1.6; margin: 0; }
-
-  .highlight-box { background: linear-gradient(135deg, var(--edf-light), var(--green-light)); border: 1px solid var(--edf-border); border-radius: var(--radius); padding: 24px 28px; margin: 22px 0; display: flex; gap: 20px; align-items: flex-start; }
-  .highlight-box .big-number { font-family: var(--display); font-size: 2.8rem; font-weight: 800; color: var(--edf); line-height: 1; flex-shrink: 0; }
-  .highlight-box .big-number span { font-size: 1.2rem; vertical-align: top; margin-top: 4px; display: inline-block; }
-  .highlight-box p { margin: 0; font-size: 0.94rem; color: var(--text); }
-
-  .step-list { margin: 18px 0; }
-  .step { display: flex; gap: 14px; margin-bottom: 14px; align-items: flex-start; }
-  .step-num { font-size: 0.7rem; font-weight: 700; color: var(--edf); background: var(--edf-light); border: 1.5px solid var(--edf-border); border-radius: 6px; padding: 3px 9px; flex-shrink: 0; margin-top: 2px; }
-  .step p { margin: 0; font-size: 0.9rem; }
-
-  .also-see { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; margin: 24px 0; box-shadow: var(--shadow-sm); display: flex; align-items: center; gap: 16px; }
-  .also-see p { margin: 0; font-size: 0.88rem; }
-  .also-see a { font-weight: 600; }
-
-  footer { background: #f1f5f9; border-top: 1px solid var(--border); padding: 36px 0; }
-  footer p { font-size: 0.77rem; color: var(--light); text-align: center; line-height: 2; }
-  footer a { color: var(--muted); }
-
-  @keyframes fade-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
-  .fade-up { animation: fade-up 0.55s ease both; }
-  .delay-1 { animation-delay: 0.1s; } .delay-2 { animation-delay: 0.2s; } .delay-3 { animation-delay: 0.3s; }
-
-  @media (max-width: 640px) {
-    .container { padding: 0 16px; }
-    nav .inner { padding: 12px 16px; } nav a { font-size: 0.72rem; padding: 4px 8px; }
-    header { padding: 36px 0 32px; } h1 { font-size: 1.9rem; }
-    .hero-sub { font-size: 0.95rem; } section { padding: 36px 0; } h2 { font-size: 1.3rem; }
-    .postcode-row { flex-direction: column; align-items: flex-start; gap: 8px; }
-    .postcode-row input { width: 100%; } .postcode-row button { width: 100%; }
-    .compare-table, .compare-table thead, .compare-table tbody,
-    .compare-table th, .compare-table td, .compare-table tr { display: block; }
-    .compare-table thead { display: none; }
-    .compare-table tr { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-sm); margin-bottom: 12px; overflow: hidden; box-shadow: var(--shadow-sm); }
-    .compare-table td { padding: 10px 14px; border-bottom: 1px solid var(--border-soft); font-size: 0.83rem; width: 100% !important; }
-    .compare-table td:first-child { background: #f8fafc; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--border); }
-    .compare-table td:nth-child(2)::before { content: "🐙 Octopus Go"; color: var(--oct); display: block; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 3px; }
-    .compare-table td:nth-child(3)::before { content: "⚡ EDF Go Electric 12m"; color: var(--edf); display: block; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 3px; }
-    .compare-table td:nth-child(4)::before { content: "⚡ EDF Go Electric 18m"; color: var(--edf); display: block; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 3px; }
-    .compare-table td.edf-both::before { content: "⚡ EDF Go Electric — both"; }
-    .highlight-box { flex-direction: column; gap: 12px; padding: 20px; }
-    .also-see { flex-direction: column; gap: 8px; }
-  }
-  @media (max-width: 480px) { nav a:not(:first-of-type) { display: none; } }
+  /* Octopus Go guide only. Shared tokens and components live in /site.css. */
+  .compare-table th:first-child, .compare-table td:first-child { width: 170px; }
+  .compare-table tbody th { font-weight: 600; color: var(--muted); font-size: 13px; }
+  .compare-table td { line-height: 1.5; }
+  .compare-table td strong { font-weight: 700; }
 </style>
 </head>
 <body>
 
-<nav aria-label="Page navigation">
-  <div class="inner">
-    <span class="logo">⚡ EV Tariff Guide</span>
-    <a href="#compare">Compare</a>
-    <a href="#switch">Switch & Save</a>
-    <a href="/ev-tariff-comparison">All EV tariffs</a>
-    <a href="#switching">How to Switch</a>
-    <a href="#smart-charging">Smart Charging</a>
+<div class="top"></div>
+<header class="site-header">
+  <div class="wrap mast">
+    <a class="brand" href="/" aria-label="EV Tariff Guide, home"><span class="brand-mark" aria-hidden="true">EV<span>&#8599;</span></span><span class="brand-type" aria-hidden="true">Tariff<strong>Guide</strong></span></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/ev-tariff-comparison">Compare tariffs</a>
+      <a href="/#guides" aria-current="true">Switching guides</a>
+      <a href="/edf-go-electric-review">EV tariff reviews</a>
+    </nav>
   </div>
-</nav>
+</header>
 
-<header>
+<div class="pagehead-band">
   <div class="container">
-    <div class="hero-eyebrow fade-up">⚠ Stuck on Octopus Go? There's a better option</div>
-    <h1 class="fade-up delay-1">Best <span class="oct">Octopus Go</span><br>Alternative 2026</h1>
-    <p class="hero-sub fade-up delay-2">Octopus don't support your charger or car for Intelligent Go — so you're stuck paying a higher rate for fewer hours of cheap electricity. EDF Go Electric is open to everyone, its overnight rate is far cheaper, and it runs for 7 hours instead of 5. On today's prices the 18-month Go Electric is also cheaper than Octopus Go at peak in every region, within about 1p a day on standing charge; the 12-month beats Octopus at peak in every region too, at a standing charge about 5 to 6p a day higher.</p>
-    <div class="badge-row fade-up delay-3">
+    <div class="datebar">
+      <span><a href="/">Home</a> / <a href="/#guides">Switching guides</a> / Octopus Go alternative</span>
+      <span>Rates read from supplier APIs &#183; 23 December 2026 &#183; By Steve Kirtley</span>
+    </div>
+    <div class="pagehead">
+    <div class="kicker">Stuck on Octopus Go? There's a better option</div>
+    <h1>Best <span class="oct">Octopus Go</span><br>Alternative 2026</h1>
+    <p class="lede">Octopus don't support your charger or car for Intelligent Go — so you're stuck paying a higher rate for fewer hours of cheap electricity. EDF Go Electric is open to everyone, its overnight rate is far cheaper, and it runs for 7 hours instead of 5. On today's prices the 18-month Go Electric is also cheaper than Octopus Go at peak in every region, within about 1p a day on standing charge; the 12-month beats Octopus at peak in every region too, at a standing charge about 5 to 6p a day higher.</p>
+    <div class="badge-row">
       <span class="badge badge-blue">EDF Go Electric</span>
       <span class="badge badge-green">Any EV or Charger</span>
       <span class="badge badge-green">6.66p/kWh Off-Peak</span>
       <span class="badge badge-red">£75 Switching Bonus</span>
     </div>
+    </div>
+    <nav class="toc" aria-label="On this page">
+      <span>On this page:</span>
+      <a href="#compare">Head to head</a>
+      <a href="#switch">Switch and save</a>
+      <a href="#switching">How to switch</a>
+      <a href="#smart-charging">Smart Charging</a>
+      <a href="#flextras">Flextras</a>
+    </nav>
   </div>
-</header>
+</div>
 
-<main>
+<main class="article prose">
 
 <section aria-labelledby="intro-heading">
   <div class="container">
@@ -266,17 +141,16 @@
     <p>It's the consolation prize. And you're paying for it — both in a higher unit rate and in a shorter window that may not fully charge a large battery before your ready-by time.</p>
 
     <div class="callout-warn">
-      <p>⚠️ <strong>Octopus Go off-peak rate: 9.50p/kWh for just 5 hours (00:30–05:30).</strong> EDF Go Electric offers 6.66p/kWh for 7 hours (23:00–06:00) — with no compatibility requirements to access it. That's a meaningful difference if you're charging a 60–100kWh battery every night.</p>
+      <p><strong>Octopus Go off-peak rate: 9.50p/kWh for just 5 hours (00:30–05:30).</strong> EDF Go Electric offers 6.66p/kWh for 7 hours (23:00–06:00) — with no compatibility requirements to access it. That's a meaningful difference if you're charging a 60–100kWh battery every night.</p>
     </div>
 
     <div class="callout-warn" id="jan-2027">
-      <p>📅 <strong>Still on the old variable Octopus Go? It goes up on 2 January 2027.</strong> Octopus has <a href="https://octopus.energy/go-rates-jan-2027/" target="_blank" rel="noopener">published the new rates</a>: 12.00p/kWh off-peak in every region and 40.83–43.55p/kWh peak depending on region, at 0% VAT, with standing charges down by about 0.1p a day. That is nearly double EDF Go Electric's 6.66p overnight rate, and EDF's peak rates are lower in every region too. With EDF's rates fixed for 12 or 18 months and the EDF referral bonus at £75 until 5 January 2027, there may never be a better time to switch. <a href="#switch">Switch to EDF →</a></p>
+      <p><strong>Still on the old variable Octopus Go? It goes up on 2 January 2027.</strong> Octopus has <a href="https://octopus.energy/go-rates-jan-2027/" target="_blank" rel="noopener">published the new rates</a>: 12.00p/kWh off-peak in every region and 40.83–43.55p/kWh peak depending on region, at 0% VAT, with standing charges down by about 0.1p a day. That is nearly double EDF Go Electric's 6.66p overnight rate, and EDF's peak rates are lower in every region too. With EDF's rates fixed for 12 or 18 months and the EDF referral bonus at £75 until 5 January 2027, there may never be a better time to switch. <a href="#switch">Switch to EDF →</a></p>
     </div>
 
     <p>This page compares Octopus Go with EDF Go Electric directly, with rates taken from both suppliers' APIs. EDF Go Electric is the clear winner for anyone who can't access Intelligent Go.</p>
 
     <div class="also-see">
-      <span style="font-size: 1.4rem;">💡</span>
       <p>On Intelligent Go and looking for alternatives? See our <a href="/best-octopus-intelligent-go-alternatives">Best Octopus Intelligent Go Alternatives</a> page instead.</p>
     </div>
   </div>
@@ -301,72 +175,73 @@
       <span id="postcode-status" role="status" aria-live="polite"></span>
     </div>
 
-    <div style="overflow-x:auto;">
-      <table class="compare-table" aria-label="Tariff comparison between Octopus Go and the two EDF Go Electric tariffs">
+    <p class="scroll-hint">Scroll the table sideways to see every column.</p>
+    <div class="table-scroll sticky-first" tabindex="0" aria-label="Tariff comparison between Octopus Go and the two EDF Go Electric tariffs">
+      <table class="compare-table">
         <thead>
           <tr>
             <th scope="col">Feature</th>
-            <th scope="col" class="oct-col">🐙 Octopus Go</th>
-            <th scope="col" class="edf-col">⚡ EDF Go Electric 12m</th>
-            <th scope="col" class="edf-col2">⚡ EDF Go Electric 18m</th>
+            <th scope="col" class="oct-col">Octopus Go</th>
+            <th scope="col" class="edf-col">EDF Go Electric 12m</th>
+            <th scope="col" class="edf-col2">EDF Go Electric 18m</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>Tariff type</td>
+            <th scope="row">Tariff type</th>
             <td class="val-good">12-month fixed</td>
             <td class="val-good">12-month fixed</td>
             <td class="val-good">18-month fixed</td>
           </tr>
           <tr>
-            <td>Off-peak rate</td>
+            <th scope="row">Off-peak rate</th>
             <td class="val-warn" id="oct-offpeak">9.50p / kWh</td>
             <td class="val-good edf-both" colspan="2" id="edf-offpeak">6.66p / kWh — same on both <span class="winner-badge">✓ Cheaper</span></td>
           </tr>
           <tr>
-            <td>Peak / day rate</td>
+            <th scope="row">Peak / day rate</th>
             <td id="oct-peak">36–41p / kWh (regional — enter postcode)</td>
             <td class="val-good" id="edf-peak">33–37p / kWh (regional — enter postcode)</td>
             <td id="edf18-peak">34–38p / kWh (regional — enter postcode)</td>
           </tr>
           <tr>
-            <td>Off-peak window</td>
+            <th scope="row">Off-peak window</th>
             <td class="val-warn">00:30–05:30 <strong>(5 hours)</strong></td>
             <td class="val-good edf-both" colspan="2">23:00–06:00 <strong>(7 hours)</strong> <span class="winner-badge">✓ 2 hrs longer</span></td>
           </tr>
           <tr>
-            <td>Whole-home off-peak rate</td>
-            <td class="val-good">✅ Yes — entire home benefits 00:30–05:30</td>
-            <td class="val-good edf-both" colspan="2">✅ Yes — entire home benefits 23:00–06:00 <span class="winner-badge">7 hrs</span></td>
+            <th scope="row">Whole-home off-peak rate</th>
+            <td class="val-good">Yes — entire home benefits 00:30–05:30</td>
+            <td class="val-good edf-both" colspan="2">Yes — entire home benefits 23:00–06:00 <span class="winner-badge">7 hrs</span></td>
           </tr>
           <tr>
-            <td>Smart dispatch</td>
-            <td class="val-warn">❌ None — timer only</td>
-            <td class="val-good edf-both" colspan="2">✅ Optional Smart Charging add-on (free, pays £5/month)</td>
+            <th scope="row">Smart dispatch</th>
+            <td class="val-warn">None — timer only</td>
+            <td class="val-good edf-both" colspan="2">Optional Smart Charging add-on (free, pays £5/month)</td>
           </tr>
           <tr>
-            <td>Compatibility required</td>
+            <th scope="row">Compatibility required</th>
             <td>None to join — any EV or charger</td>
             <td class="val-good edf-both" colspan="2">None to join — any EV or charger <span class="winner-badge">✓ Open to all</span></td>
           </tr>
           <tr>
-            <td>Standing charge</td>
+            <th scope="row">Standing charge</th>
             <td class="val-good" id="oct-standing">43–67p/day (regional — enter postcode)</td>
             <td id="edf-standing">48–73p/day (regional — enter postcode)</td>
             <td class="val-good" id="edf18-standing">43–68p/day (regional — enter postcode)</td>
           </tr>
           <tr>
-            <td>Loyalty rewards</td>
+            <th scope="row">Loyalty rewards</th>
             <td class="val-good">Octoplus — Octopoints, Saving Sessions, partner perks</td>
             <td class="val-good edf-both" colspan="2">Flextras — Power Perks free-electricity events, tastecard</td>
           </tr>
           <tr>
-            <td>Switching bonus</td>
+            <th scope="row">Switching bonus</th>
             <td class="val-good">£50 (via referral link)</td>
             <td class="val-good edf-both" colspan="2">£75 until 5 Jan 2027 (via referral link)</td>
           </tr>
           <tr>
-            <td>Contract length</td>
+            <th scope="row">Contract length</th>
             <td class="val-warn">12 months — £50 exit fee if you leave early</td>
             <td class="val-warn">12 months — £75 exit fee if you leave early</td>
             <td class="val-warn">18 months — £100 exit fee if you leave early</td>
@@ -389,20 +264,20 @@
 
     <div class="referral-grid">
       <a href="https://edfenergy.com/quote/refer-a-friend/massive-sun-7007" class="referral-card edf featured" target="_blank" rel="noopener" aria-label="Switch to EDF Go Electric and get a £75 switching bonus">
-        <div class="provider-row"><span class="provider">EDF Energy</span><span class="pick-badge">⭐ Recommended</span></div>
+        <div class="provider-row"><span class="provider">EDF Energy</span><span class="pick-badge">Recommended</span></div>
         <h3>Go Electric</h3>
         <p>12-month fixed · 6.66p/kWh · 7-hour window · Any EV or charger</p>
-        <span class="referral-credit">⚡ Get £75 switching bonus →</span>
+        <span class="referral-credit">Get £75 switching bonus →</span>
       </a>
       <a href="https://share.octopus.energy/river-boar-680" class="referral-card oct secondary" target="_blank" rel="noopener" aria-label="Switch to Octopus Go and get a £50 switching bonus">
         <div class="provider">Octopus Energy</div>
         <h3>Octopus Go</h3>
         <p>12-month fixed · 9.50p/kWh · 5-hour window · £50 exit fee</p>
-        <span class="referral-credit">🐙 Get £50 switching bonus →</span>
+        <span class="referral-credit oct">Get £50 switching bonus →</span>
       </a>
     </div>
 
-    <div class="alert">⚠️ The £75 EDF switching bonus (£50 from Octopus) is applied to your account after your first bill is issued. The EDF £75 rate is promotional and applies until 5 January 2027. I receive a separate referral credit when you switch using my link. EDF has a £75 exit fee if you leave before the 12-month term ends. Always check current T&Cs on each supplier's site.</div>
+    <div class="alert">The £75 EDF switching bonus (£50 from Octopus) is applied to your account after your first bill is issued. The EDF £75 rate is promotional and applies until 5 January 2027. I receive a separate referral credit when you switch using my link. EDF has a £75 exit fee if you leave before the 12-month term ends. Always check current T&Cs on each supplier's site.</div>
   </div>
 </section>
 
@@ -457,22 +332,18 @@
 
     <div class="feature-grid">
       <div class="feature-item">
-        <span class="feature-icon">🚗</span>
         <h3>Compatible vehicles</h3>
         <p>Tesla, VW Group (ID.3/4/5/7), Audi, Skoda, Cupra, BMW, Mini, Ford (Mustang Mach-E, Explorer, Puma Gen-E), Porsche, Nissan Ariya. <a href="https://www.edfenergy.com/electric-cars/ev-tariffs/smart-charging-bolt-on/compatible-evs" target="_blank" rel="noopener">Full list on EDF's site</a>.</p>
       </div>
       <div class="feature-item">
-        <span class="feature-icon">🔌</span>
         <h3>Compatible chargers</h3>
         <p>Indra, Hypervolt, Zappi, Andersen, NexBlue, and others. Note: Ohme is not currently supported. Any charger can use the standard off-peak window — Smart Charging is the add-on that needs compatibility.</p>
       </div>
       <div class="feature-item">
-        <span class="feature-icon">📅</span>
         <h3>Automatic scheduling</h3>
         <p>Set a ready-by time and charge target. EDF handles the scheduling automatically, charging when electricity is cheapest and greenest within and beyond the standard window.</p>
       </div>
       <div class="feature-item">
-        <span class="feature-icon">💡</span>
         <h3>Boost charge</h3>
         <p>Need an immediate top-up? Use the boost charge function in the EDF app at any time — billed at the standard day rate.</p>
       </div>
@@ -505,16 +376,16 @@
     <p>Whether you go with EDF or stick with Octopus, using a referral link costs you nothing. Switch to EDF and you'll receive a <strong>£75 switching bonus after your first bill payment</strong> (promotional rate until 5 January 2027) — I receive a referral credit.</p>
     <div class="referral-grid">
       <a href="https://edfenergy.com/quote/refer-a-friend/massive-sun-7007" class="referral-card edf featured" target="_blank" rel="noopener">
-        <div class="provider-row"><span class="provider">EDF Energy</span><span class="pick-badge">⭐ Recommended</span></div>
+        <div class="provider-row"><span class="provider">EDF Energy</span><span class="pick-badge">Recommended</span></div>
         <h3>Go Electric</h3>
         <p>6.66p/kWh · 7 hours · Any EV or charger · Optional Smart Charging</p>
-        <span class="referral-credit">⚡ Get £75 switching bonus →</span>
+        <span class="referral-credit">Get £75 switching bonus →</span>
       </a>
       <a href="https://share.octopus.energy/river-boar-680" class="referral-card oct secondary" target="_blank" rel="noopener">
         <div class="provider">Octopus Energy</div>
         <h3>Octopus Go</h3>
         <p>9.50p/kWh · 5 hours · £50 exit fee</p>
-        <span class="referral-credit">🐙 Get £50 switching bonus →</span>
+        <span class="referral-credit oct">Get £50 switching bonus →</span>
       </a>
     </div>
   </div>
@@ -522,8 +393,9 @@
 
 </main>
 
-<footer>
+<footer class="site-footer">
   <div class="container">
+    <p class="footer-brand">EV Tariff Guide</p>
     <p>
       Written by Steve Kirtley · Updated December 2026<br>
       EDF referral links earn me £100 and give you a £75 switching bonus (promotional rate, until 5 January 2027). Octopus referral links give you a £50 switching bonus. All prices indicative — verify on each supplier's website before switching.<br>
@@ -589,7 +461,7 @@ function lookupPostcode() {
   if (!match) { status.textContent = 'Postcode format not recognised.'; return; }
   const prefix = match[1];
   const dno = POSTCODE_DNO[prefix] || POSTCODE_DNO[prefix[0]] || null;
-  if (!dno || !REGION_DATA[dno]) { status.textContent = '⚠ Region not found — showing national ranges.'; return; }
+  if (!dno || !REGION_DATA[dno]) { status.textContent = 'Region not found — showing national ranges.'; return; }
   const [octSCx, octPeakx, edf12SCx, edf12x, edf18SCx, edf18x, regionLabel] = REGION_DATA[dno];
   const v = vatFactor();
   const octSC = octSCx * v, octPeak = octPeakx * v;
@@ -606,15 +478,6 @@ function lookupPostcode() {
 }
 
 document.getElementById('postcode-input').addEventListener('keydown', e => { if (e.key === 'Enter') lookupPostcode(); });
-
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; }});
-}, { threshold: 0.08 });
-document.querySelectorAll('section').forEach(el => {
-  el.style.opacity='0'; el.style.transform='translateY(14px)';
-  el.style.transition='opacity 0.55s ease, transform 0.55s ease';
-  observer.observe(el);
-});
 </script>
 <script src="/track.js" defer></script>
 </body>
